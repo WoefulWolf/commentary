@@ -1,0 +1,13 @@
+{
+  "name": "commentary",
+  "description": "Changes how AI agents write code comments: what and why instead of how, no restated code, no progress reports, and no references to chat history, local files or unwritten plans.",
+  "version": "1.0.0",
+  "author": {
+    "name": "WoefulWolf",
+    "url": "https://github.com/WoefulWolf"
+  },
+  "homepage": "https://github.com/WoefulWolf/commentary",
+  "repository": "https://github.com/WoefulWolf/commentary",
+  "keywords": ["comments", "documentation", "code-style"],
+  "skills": "skills/"
+}

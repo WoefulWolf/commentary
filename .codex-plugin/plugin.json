@@ -1,0 +1,25 @@
+{
+  "name": "commentary",
+  "version": "1.0.0",
+  "description": "Changes how AI agents write code comments: what and why instead of how, no restated code, no progress reports, and no references to chat history, local files or unwritten plans.",
+  "author": {
+    "name": "WoefulWolf",
+    "url": "https://github.com/WoefulWolf"
+  },
+  "homepage": "https://github.com/WoefulWolf/commentary",
+  "repository": "https://github.com/WoefulWolf/commentary",
+  "keywords": ["comments", "documentation", "code-style"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Commentary",
+    "shortDescription": "Code comments that explain why, without chat leaks or filler",
+    "developerName": "WoefulWolf",
+    "category": "Productivity",
+    "capabilities": ["Instructions"],
+    "websiteURL": "https://github.com/WoefulWolf/commentary",
+    "defaultPrompt": [
+      "Clean up the comments in this file.",
+      "Review the comments in my diff."
+    ]
+  }
+}

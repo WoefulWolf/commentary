@@ -1,6 +1,6 @@
 {
   "name": "commentary",
-  "description": "Agent skill for writing useful code comments.",
+  "description": "Agent skill for writing useful code comments, and a command to clean up existing ones.",
   "owner": {
     "name": "WoefulWolf",
     "url": "https://github.com/WoefulWolf"
@@ -8,10 +8,10 @@
   "plugins": [
     {
       "name": "commentary",
-      "description": "Changes how AI agents write code comments: what and why instead of how, no restated code, no progress reports, and no references to chat history, local files or unwritten plans.",
+      "description": "Changes how AI agents write code comments: what and why instead of how, no restated code, no progress reports, and no references to chat history, local files or unwritten plans. /commentary:fix-comments cleans up the comments in an existing project.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/commentary"]
+      "skills": ["./skills/commentary", "./skills/fix-comments"]
     }
   ]
 }

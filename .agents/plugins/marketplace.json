@@ -1,0 +1,21 @@
+{
+  "name": "commentary",
+  "interface": {
+    "displayName": "Commentary"
+  },
+  "plugins": [
+    {
+      "name": "commentary",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/WoefulWolf/commentary.git",
+        "ref": "master"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

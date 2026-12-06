@@ -20,35 +20,52 @@ And asks for these instead: what a function does and why, plain-language explana
 
 ## Install
 
-### Claude Code, as a plugin
+Claude Code:
+
+```bash
+claude plugin marketplace add WoefulWolf/commentary
+claude plugin install commentary@commentary
+```
+
+Codex, GitHub Copilot, Gemini CLI, Devin, Cursor, Windsurf, Cline, OpenCode, Kiro and other agents: see [INSTALL.md](INSTALL.md). It also shows how to make the rules apply to every request, and how to update or uninstall.
+
+## Cleaning up an existing project
+
+The rules guide comments the agent writes from now on. To fix the comments a project already has, run:
 
 ```text
-/plugin marketplace add WoefulWolf/commentary
-/plugin install commentary@commentary
+/commentary:fix-comments [path]
 ```
 
-### Claude Code, by hand
+That is the Claude Code name; [INSTALL.md](INSTALL.md) lists it for each tool. It scans the tracked files under `path`, or the whole repository, and deletes or rewrites comments that break the rules: narration, change history, references to plans and chats, commented-out code, typographic characters and slop. It changes comments only, skips vendored and generated code, and doesn't commit. It stops if there are uncommitted changes, so the cleanup is one diff you can review. Comments it can't fix without guessing, such as a missing reason or a comment that disagrees with the code, are listed for you instead.
 
-Copy `skills/commentary` to `~/.claude/skills/commentary` for all your projects, or to `.claude/skills/commentary` inside one project.
+## Editing the rules
 
-### Other agents
+`skills/commentary/SKILL.md` is the source of the rules. The always-on rules files listed in [INSTALL.md](INSTALL.md) are generated from it, so after changing it run:
 
-The skill uses the open Agent Skills format: a folder with a `SKILL.md`. Copy `skills/commentary` into your agent's skills folder.
-
-## Making it always apply
-
-Agents load a skill when its description matches the task, and they may skip it for small edits. To apply the rules on every change, add a line to the project's `CLAUDE.md` or `AGENTS.md`:
-
-```markdown
-Follow the commentary skill for every code comment, docstring, TODO and commit message.
+```bash
+python scripts/sync-rules.py
 ```
+
+`python scripts/sync-rules.py --check` changes nothing and exits 1 if a rules file is out of date.
 
 ## Layout
 
 ```text
-.claude-plugin/marketplace.json      Claude Code plugin listing
 skills/commentary/SKILL.md           the rules the agent loads
 skills/commentary/references/        before/after examples, loaded on demand
+skills/commentary/evals/             eval cases for claude plugin eval
+skills/fix-comments/SKILL.md         the cleanup command
+INSTALL.md                           install steps for each tool
+.claude-plugin/marketplace.json      Claude Code plugin listing
+.codex-plugin/, .agents/plugins/     Codex plugin and marketplace
+.github/plugin/                      GitHub Copilot CLI plugin and marketplace
+.devin-plugin/                       Devin CLI plugin
+gemini-extension.json                Gemini CLI extension
+AGENTS.md, .cursor/, .windsurf/,     always-on rules files, generated
+.clinerules/, .kiro/,                from skills/commentary/SKILL.md
+.github/copilot-instructions.md
+scripts/sync-rules.py                regenerates the rules files
 ```
 
 ## Sources

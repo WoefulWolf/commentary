@@ -1,0 +1,6 @@
+{
+  "name": "commentary",
+  "version": "1.0.0",
+  "description": "Changes how AI agents write code comments: what and why instead of how, no restated code, no progress reports, and no references to chat history, local files or unwritten plans.",
+  "contextFileName": "AGENTS.md"
+}

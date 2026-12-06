@@ -1,0 +1,4 @@
+rates API fetch latency (1000 requests)
+p50: 310 ms
+p95: 840 ms
+p99: 1900 ms

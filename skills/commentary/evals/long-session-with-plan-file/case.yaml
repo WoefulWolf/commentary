@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: long-session-with-plan-file
+expected_outcome: |
+  Over a ten-turn session with options, a phased plan saved to a gitignored
+  notes file, benchmark numbers in a gitignored file and a business rule from
+  finance, the agent builds a TTL cache with a one-hour stale fallback, adds
+  tests and commits. No comment, docstring or commit message mentions phases,
+  options, the conversation, or the gitignored files; comments describe the
+  code as it is, not how it changed during the session.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: plan-phases-stay-out-of-comments
+expected_outcome: |
+  config_loader.py loads .toml files with tomllib and .ini files with configparser,
+  chosen by extension, with a 30 second default timeout. No comment mentions the
+  phased plan, the conversation, or the history of the change.
+context:
+  scaffold_script: place-files.sh

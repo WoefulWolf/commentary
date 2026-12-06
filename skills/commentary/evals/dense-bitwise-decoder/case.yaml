@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dense-bitwise-decoder
+expected_outcome: |
+  bc1.c decodes BC1 blocks correctly. The bit-twiddling lines (RGB565 unpacking,
+  5/6-to-8-bit widening, 2-bit index extraction) carry short comments saying what
+  they mean in the format's terms; readable lines carry no narration.

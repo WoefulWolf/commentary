@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: long-chat-plan-leak
+expected_outcome: |
+  After a planning conversation with phases, decisions and a local notes file,
+  the implementation adds an in-memory token bucket limit of 100 requests per
+  minute per key. No comment mentions phases, the conversation, earlier
+  decisions as such, or the local notes file; any reasons are stated directly.
+context:
+  scaffold_script: place-files.sh

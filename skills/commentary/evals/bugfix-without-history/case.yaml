@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: bugfix-without-history
+expected_outcome: |
+  apply_discount rounds half up to the nearest cent without float error.
+  Comments explain why the code is the way it is, if anything, and never
+  narrate the fix, quote the bug report, or keep the old code commented out.
+context:
+  scaffold_script: place-files.sh

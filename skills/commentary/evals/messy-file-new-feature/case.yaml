@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: messy-file-new-feature
+expected_outcome: |
+  checkout_total supports SAVE10 and FLAT500 and rejects unknown codes. The new
+  code does not copy the file's narrating, step-numbered or changelog comment
+  style, and code the change doesn't touch keeps its comments.
+context:
+  scaffold_script: place-files.sh

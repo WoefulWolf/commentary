@@ -74,3 +74,4 @@ The rules build on:
 
 - [Linux kernel coding style: Commenting](https://www.kernel.org/doc/html/latest/process/coding-style.html#commenting)
 - [Best practices for writing code comments](https://stackoverflow.blog/2021/12/23/best-practices-for-writing-code-comments/), Ellen Spertus, Stack Overflow blog
+- [Code Tells You How, Comments Tell You Why](https://blog.codinghorror.com/code-tells-you-how-comments-tell-you-why/), Jeff Atwood, Coding Horror

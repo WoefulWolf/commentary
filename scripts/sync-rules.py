@@ -1,8 +1,9 @@
-"""Write the always-on rule files for other agents from skills/commentary/SKILL.md.
+"""Write the always-on rule files and hook outputs from skills/commentary/SKILL.md.
 
 Run after editing SKILL.md: python scripts/sync-rules.py
-With --check it changes nothing and exits 1 if a rule file is out of date.
+With --check it changes nothing and exits 1 if a generated file is out of date.
 """
+import json
 import pathlib
 import re
 import sys
@@ -11,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILL = ROOT / "skills" / "commentary" / "SKILL.md"
 
 # Rule file -> frontmatter the tool needs to load it on every request.
-TARGETS = {
+RULE_FILES = {
     "AGENTS.md": "",
     ".cursor/rules/commentary.mdc": "---\ndescription: How to write code comments, docstrings and TODOs\nglobs:\nalwaysApply: true\n---\n\n",
     ".windsurf/rules/commentary.md": "---\ntrigger: always_on\n---\n\n",
@@ -31,13 +32,23 @@ def rules():
     return re.sub(r"\n+More before/after examples are in [^\n]*\n*$", "\n", body)
 
 
+def outputs():
+    body = rules()
+    files = {rel: header + body for rel, header in RULE_FILES.items()}
+    # What the session hooks print. The plugin hooks only cat these, so they need
+    # no runtime. Claude Code and Codex read hookSpecificOutput; Copilot reads a
+    # top-level additionalContext.
+    for event, rel in (("SessionStart", "hooks/session-start.json"), ("SubagentStart", "hooks/subagent-start.json")):
+        files[rel] = json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": body}}) + "\n"
+    files["hooks/copilot-session-start.json"] = json.dumps({"additionalContext": body}) + "\n"
+    return files
+
+
 def main():
     check = "--check" in sys.argv[1:]
-    body = rules()
     stale = []
-    for rel, header in TARGETS.items():
+    for rel, want in outputs().items():
         path = ROOT / rel
-        want = header + body
         if path.exists() and read(path) == want:
             continue
         stale.append(rel)

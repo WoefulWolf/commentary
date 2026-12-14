@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$COMMENTARY_ALWAYS_ON\" = 0 ] || cat \"$CLAUDE_PLUGIN_ROOT/hooks/session-start.json\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$COMMENTARY_ALWAYS_ON\" = 0 ] || cat \"$CLAUDE_PLUGIN_ROOT/hooks/subagent-start.json\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

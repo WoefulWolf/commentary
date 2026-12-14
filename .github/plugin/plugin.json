@@ -8,6 +8,11 @@
   },
   "homepage": "https://github.com/WoefulWolf/commentary",
   "repository": "https://github.com/WoefulWolf/commentary",
-  "keywords": ["comments", "documentation", "code-style"],
-  "skills": "skills/"
+  "keywords": [
+    "comments",
+    "documentation",
+    "code-style"
+  ],
+  "skills": "skills/",
+  "hooks": "hooks/copilot.json"
 }

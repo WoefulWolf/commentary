@@ -27,7 +27,9 @@ claude plugin marketplace add WoefulWolf/commentary
 claude plugin install commentary@commentary
 ```
 
-Codex, GitHub Copilot, Gemini CLI, Devin, Cursor, Windsurf, Cline, OpenCode, Kiro and other agents: see [INSTALL.md](INSTALL.md). It also shows how to make the rules apply to every request, and how to update or uninstall.
+The rules then load at the start of every session and into every subagent, so they apply to every change without waiting for the agent to pick the skill. To keep only the skill, set `COMMENTARY_ALWAYS_ON` to `0` ([how](INSTALL.md#turning-always-on-off)).
+
+Codex, GitHub Copilot, Gemini CLI, Devin, Cursor, Windsurf, Cline, OpenCode, Kiro and other agents: see [INSTALL.md](INSTALL.md). It also covers always-on rules for each tool, and how to update or uninstall.
 
 ## Cleaning up an existing project
 
@@ -41,13 +43,13 @@ That is the Claude Code name; [INSTALL.md](INSTALL.md) lists it for each tool. I
 
 ## Editing the rules
 
-`skills/commentary/SKILL.md` is the source of the rules. The always-on rules files listed in [INSTALL.md](INSTALL.md) are generated from it, so after changing it run:
+`skills/commentary/SKILL.md` is the source of the rules. The always-on rules files listed in [INSTALL.md](INSTALL.md) and the hook outputs in `hooks/` are generated from it, so after changing it run:
 
 ```bash
 python scripts/sync-rules.py
 ```
 
-`python scripts/sync-rules.py --check` changes nothing and exits 1 if a rules file is out of date.
+`python scripts/sync-rules.py --check` changes nothing and exits 1 if a generated file is out of date.
 
 ## Layout
 
@@ -65,7 +67,8 @@ gemini-extension.json                Gemini CLI extension
 AGENTS.md, .cursor/, .windsurf/,     always-on rules files, generated
 .clinerules/, .kiro/,                from skills/commentary/SKILL.md
 .github/copilot-instructions.md
-scripts/sync-rules.py                regenerates the rules files
+hooks/                               session hooks, and the rules output they print (generated)
+scripts/sync-rules.py                regenerates the rules files and hook outputs
 ```
 
 ## Sources

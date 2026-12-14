@@ -2,7 +2,7 @@
 
 Pick your tool. Every install adds two skills: `commentary`, the rules the agent loads when it writes or reviews code, and `fix-comments`, the command that cleans up the comments a project already has.
 
-An agent loads a skill only when it decides the task needs it, and may skip it for small edits. Each section also shows how to make the rules always on, at the cost of extra input tokens on every request.
+An agent loads a skill only when it decides the task needs it, and may skip it for small edits. So the Claude Code, Codex, Copilot CLI and Gemini CLI installs also load the rules at the start of every session, after compaction and, in Claude Code, into every subagent. They apply to every change from the first message, at the cost of about 8 KB of extra context per session. [Turn it off](#turning-always-on-off) to keep only the skills. For the other tools, each section shows the step that makes the rules always on.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -16,11 +16,7 @@ Inside a session, `/plugin marketplace add WoefulWolf/commentary` and `/plugin i
 
 Clean up a project: `/commentary:fix-comments [path]`
 
-Always on: add one line to the project's `CLAUDE.md`.
-
-```bash
-echo 'Follow the commentary skill for every code comment, docstring, TODO and commit message.' >> CLAUDE.md
-```
+The rules are always on from the next session.
 
 </details>
 
@@ -34,11 +30,7 @@ codex plugin add commentary@commentary
 
 Clean up a project: `$fix-comments [path]`
 
-Always on: append the rules to the project's `AGENTS.md`, or to `~/.codex/AGENTS.md` for every project.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/WoefulWolf/commentary/master/AGENTS.md >> AGENTS.md
-```
+Run `codex`, open `/hooks` and trust the commentary hooks. The rules are always on from the next thread.
 
 </details>
 
@@ -61,7 +53,7 @@ copilot plugin install commentary@commentary
 
 Clean up a project: `/commentary:fix-comments [path]`
 
-Always on: append the rules to the project's Copilot instructions.
+Copilot CLI loads the rules at the start of every session. For Copilot in VS Code and JetBrains, also append them to the project's Copilot instructions:
 
 ```bash
 mkdir -p .github && curl -fsSL https://raw.githubusercontent.com/WoefulWolf/commentary/master/.github/copilot-instructions.md >> .github/copilot-instructions.md
@@ -130,6 +122,18 @@ curl -fsSL https://raw.githubusercontent.com/WoefulWolf/commentary/master/AGENTS
 Copy `skills/commentary` and `skills/fix-comments` from this repository into your agent's skills folder. Keep both: `fix-comments` reads the rules from the `commentary` folder next to it. For always-on rules, add the contents of `AGENTS.md` to the agent's instructions file.
 
 </details>
+
+## Turning always-on off
+
+The Claude Code, Codex and Copilot CLI plugins skip loading the rules when the environment variable `COMMENTARY_ALWAYS_ON` is `0`. The skills stay installed and still load when a task needs them.
+
+In Claude Code, set it in a settings file: `~/.claude/settings.json` for every project, `.claude/settings.json` in a project to turn it off for everyone working on it, or `.claude/settings.local.json` for just you.
+
+```json
+{ "env": { "COMMENTARY_ALWAYS_ON": "0" } }
+```
+
+For Codex and Copilot CLI, set it in the shell that starts the agent: `export COMMENTARY_ALWAYS_ON=0`. Gemini CLI has no switch: disable the extension with `gemini extensions disable commentary`, which also turns off the skills.
 
 ## Update and uninstall
 

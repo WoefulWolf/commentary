@@ -35,9 +35,9 @@ def rules():
 def outputs():
     body = rules()
     files = {rel: header + body for rel, header in RULE_FILES.items()}
-    # What the session hooks print. The plugin hooks only cat these, so they need
-    # no runtime. Claude Code and Codex read hookSpecificOutput; Copilot reads a
-    # top-level additionalContext.
+    # What the session hooks print. The plugin hooks only print these files, so
+    # they need no runtime. Claude Code and Codex read hookSpecificOutput; Copilot
+    # reads a top-level additionalContext.
     for event, rel in (("SessionStart", "hooks/session-start.json"), ("SubagentStart", "hooks/subagent-start.json")):
         files[rel] = json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": body}}) + "\n"
     files["hooks/copilot-session-start.json"] = json.dumps({"additionalContext": body}) + "\n"

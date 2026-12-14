@@ -35,6 +35,7 @@
         ],
         "SubagentStart": [
           {
+            "matcher": "^(?!([Ee]xplore|[Pp]lan|claude-code-guide)$)",
             "hooks": [
               {
                 "type": "command",
